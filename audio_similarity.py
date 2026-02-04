@@ -4,8 +4,8 @@ import librosa.display
 import matplotlib.pyplot as plt
 from scipy.spatial.distance import cosine
 
-AUDIO_1_PATH = "audio/audio2.mp4"
-AUDIO_2_PATH = "audio/helooo.aac"
+AUDIO_1_PATH = "audio/audio1.mp4"
+AUDIO_2_PATH = "audio/audio2.mp4"
 
 # Load audio
 audio1, sr = librosa.load(AUDIO_1_PATH, sr=22050)
@@ -30,7 +30,14 @@ similarity_percentage = similarity_score * 100
 print("\n==============================")
 print(f"🎧 Audio Similarity: {similarity_percentage:.2f}%")
 print("==============================\n")
-
+# Interpretation
+if similarity_score > 0.85:
+    print("Result: The audio recordings are very similar.")
+elif similarity_score > 0.6:
+    print("Result: The audio recordings are moderately similar.")
+else:
+    print("Result: The audio recordings are different.")
+    
 # ---------------- TIME DOMAIN ----------------
 plt.figure(figsize=(10, 4))
 plt.plot(audio1, label="Audio 1", alpha=0.7)
@@ -39,24 +46,6 @@ plt.title(f"Time Domain Comparison\nSimilarity: {similarity_percentage:.2f}%")
 plt.xlabel("Time (samples)")
 plt.ylabel("Amplitude")
 plt.legend()
-plt.tight_layout()
-plt.show()
-
-# ---------------- MFCC AUDIO 1 ----------------
-plt.figure(figsize=(10, 4))
-librosa.display.specshow(mfcc1, x_axis='time', sr=sr)
-plt.colorbar()
-plt.title("MFCC - Audio 1")
-plt.ylabel("MFCC Coefficients")
-plt.tight_layout()
-plt.show()
-
-# ---------------- MFCC AUDIO 2 ----------------
-plt.figure(figsize=(10, 4))
-librosa.display.specshow(mfcc2, x_axis='time', sr=sr)
-plt.colorbar()
-plt.title("MFCC - Audio 2")
-plt.ylabel("MFCC Coefficients")
 plt.tight_layout()
 plt.show()
 
@@ -73,3 +62,4 @@ plt.ylabel("Magnitude")
 plt.legend()
 plt.tight_layout()
 plt.show()
+
